@@ -1,13 +1,14 @@
 import React, { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import Header from "./Components/Header.jsx";
-import Home from "./Components/Home.jsx";
+import Home from "./Pages/Home.jsx";
 import Sidebar from "./Components/Sidebar.jsx";
 import Recent from "./Components/Recent.jsx";
-import LandingPage from "./Components/LandingPage.jsx";
+import LandingPage from "./Pages/LandingPage.jsx";
+import Login from "./Pages/Login.jsx";
 import { Toaster } from "react-hot-toast";
 
-function App() {
+function MainLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const toggleSidebar = () => {
@@ -31,14 +32,23 @@ function App() {
       <div className="flex-[4] flex flex-col p-4 h-screen overflow-y-auto">
         <Header toggleSidebar={toggleSidebar} />
         <div className="flex-1">
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/home" element={<Home />} />
-            <Route path="/recent" element={<Recent />} />
-          </Routes>
+          <Outlet />
         </div>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/recent" element={<Recent />} />
+      </Route>
+    </Routes>
   );
 }
 
